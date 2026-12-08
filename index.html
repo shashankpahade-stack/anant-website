@@ -10,6 +10,15 @@
 <meta property="og:title" content="Anant — your model, your voice, your context" />
 <meta property="og:description" content="A personal small language model that writes in your voice. In development; join the early-access waitlist." />
 <meta property="og:type" content="website" />
+<link rel="canonical" href="https://shashankpahade-stack.github.io/anant-website/" />
+<meta property="og:url" content="https://shashankpahade-stack.github.io/anant-website/" />
+<meta property="og:site_name" content="Anant" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Anant — your model, your voice, your context" />
+<meta name="twitter:description" content="A personal small language model that writes in your voice. In development; join the early-access waitlist." />
+<meta name="theme-color" content="#3b3fd6" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b3fd6'/%3E%3Ccircle cx='21' cy='11' r='4' fill='white'/%3E%3C/svg%3E" />
+
 <style>
   :root{
     --ink:#161822;
@@ -122,6 +131,7 @@
     .hero{padding:52px 0 40px;}
     section{padding:52px 0;}
   }
+  @media (max-width:820px){a.hide-sm{display:none}}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 </style>
 </head>
@@ -130,7 +140,7 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Anant</a>
-    <a class="nav-cta" href="#waitlist">Join the waitlist</a>
+    <nav style="display:flex;gap:18px;align-items:center;font-size:14px"><a class="hide-sm" href="what-is-anant.html" style="text-decoration:none;color:var(--ink-soft)">What is Anant</a><a class="hide-sm" href="pricing.html" style="text-decoration:none;color:var(--ink-soft)">Pricing</a><a class="hide-sm" href="about.html" style="text-decoration:none;color:var(--ink-soft)">About</a><a class="nav-cta" href="#waitlist">Join the waitlist</a></nav>
   </div>
 </header>
 
@@ -225,7 +235,7 @@
 <footer>
   <div class="wrap foot">
     <a class="brand" href="#top" style="text-decoration:none;color:var(--ink);"><span class="mark" aria-hidden="true"></span>Anant</a>
-    <span>A personal small language model by Shashank Pahade.</span>
+    <span>A personal small language model by Shashank Pahade. · <a href="privacy.html">Privacy</a> · <a href="changelog.html">Changelog</a></span>
     <span class="status"><span class="dot" aria-hidden="true"></span>In development · Early access only</span>
   </div>
   <div class="wrap" style="margin-top:14px;font-size:13px;color:#9aa0b0;">&copy; <span id="yr"></span> Anant. All claims reflect a pre-launch build.</div>

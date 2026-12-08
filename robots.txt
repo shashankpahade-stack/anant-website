@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shashankpahade-stack.github.io/anant-website/sitemap.xml
