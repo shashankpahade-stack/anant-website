@@ -3,216 +3,147 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Anant — your model, your voice, your context</title>
-<meta name="description" content="Anant is a small language model that learns from your own writing and drafts in your voice. In development; early access." />
-<meta name="robots" content="index,follow" />
-<!-- Open Graph -->
-<meta property="og:title" content="Anant — your model, your voice, your context" />
-<meta property="og:description" content="A personal small language model that writes in your voice. In development; join the early-access waitlist." />
-<meta property="og:type" content="website" />
+<title>Anant: The New-Age SLM that writes in your voice</title>
+<meta name="description" content="Anant is a personal small language model that learns from your own writing, drafts in your voice and puts your day on one screen. In development; join early access." />
 <link rel="canonical" href="https://shashankpahade-stack.github.io/anant-website/" />
+<meta property="og:title" content="Anant: The New-Age SLM that writes in your voice" />
+<meta property="og:description" content="Anant is a personal small language model that learns from your own writing, drafts in your voice and puts your day on one screen. In development; join early access." />
+<meta property="og:type" content="website" />
 <meta property="og:url" content="https://shashankpahade-stack.github.io/anant-website/" />
 <meta property="og:site_name" content="Anant" />
-<meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="Anant — your model, your voice, your context" />
-<meta name="twitter:description" content="A personal small language model that writes in your voice. In development; join the early-access waitlist." />
+<meta property="og:image" content="https://shashankpahade-stack.github.io/anant-website/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="theme-color" content="#3b3fd6" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b3fd6'/%3E%3Ccircle cx='21' cy='11' r='4' fill='white'/%3E%3C/svg%3E" />
-
-<style>
-  :root{
-    --ink:#161822;
-    --ink-soft:#3b3f4d;
-    --muted:#6b7080;
-    --line:#e7e8ee;
-    --bg:#ffffff;
-    --bg-alt:#f6f7fb;
-    --accent:#3b3fd6;
-    --accent-ink:#2a2ea8;
-    --accent-wash:#eef0ff;
-    --ok:#1f7a4d;
-    --maxw:1080px;
-    --radius:14px;
-    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    font-family:var(--font);
-    color:var(--ink);
-    background:var(--bg);
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-  }
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
-  a{color:var(--accent-ink);}
-  h1,h2,h3{line-height:1.15;letter-spacing:-0.02em;margin:0;}
-  p{margin:0;}
-
-  /* Header */
-  header{
-    position:sticky;top:0;z-index:20;
-    background:rgba(255,255,255,0.85);
-    backdrop-filter:saturate(1.2) blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-0.01em;font-size:18px;text-decoration:none;color:var(--ink);}
-  .mark{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--accent),#7a7df0);display:inline-block;position:relative;flex:0 0 auto;}
-  .mark::after{content:"";position:absolute;inset:7px 7px auto auto;width:8px;height:8px;border-radius:50%;background:#fff;top:7px;right:7px;}
-  .nav-cta{font-size:14px;font-weight:600;text-decoration:none;color:#fff;background:var(--ink);padding:9px 16px;border-radius:9px;}
-  .nav-cta:hover{background:#000;}
-
-  /* Hero */
-  .hero{padding:76px 0 56px;background:
-      radial-gradient(900px 420px at 80% -10%, var(--accent-wash), transparent 60%),
-      radial-gradient(700px 380px at -5% 0%, #f3f0ff, transparent 55%);}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--accent-ink);background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:999px;}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;}
-  .hero h1{font-size:clamp(34px,6vw,58px);margin:22px 0 0;font-weight:800;}
-  .hero h1 .grad{background:linear-gradient(120deg,var(--accent),#8a6cf0);-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .hero .lead{font-size:clamp(17px,2.2vw,21px);color:var(--ink-soft);max-width:640px;margin:22px 0 0;}
-  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;}
-  .btn{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:600;border-radius:11px;padding:13px 22px;text-decoration:none;cursor:pointer;border:1px solid transparent;}
-  .btn-primary{background:var(--accent);color:#fff;}
-  .btn-primary:hover{background:var(--accent-ink);}
-  .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line);}
-  .btn-ghost:hover{border-color:#cfd2dd;}
-  .founding{margin-top:34px;padding-left:16px;border-left:3px solid var(--accent);color:var(--muted);font-size:15px;font-style:italic;max-width:560px;}
-
-  /* Sections */
-  section{padding:68px 0;}
-  .section-tag{font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent-ink);}
-  .section-h{font-size:clamp(26px,3.6vw,38px);font-weight:800;margin-top:12px;max-width:720px;}
-  .section-sub{color:var(--ink-soft);font-size:18px;margin-top:16px;max-width:680px;}
-
-  .alt{background:var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
-
-  /* Problem list */
-  .probs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:38px;}
-  .prob{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;}
-  .prob h3{font-size:18px;font-weight:700;margin-bottom:8px;}
-  .prob p{color:var(--muted);font-size:15px;}
-
-  /* How it works */
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px;}
-  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;position:relative;}
-  .step .n{font-size:13px;font-weight:700;color:var(--accent-ink);background:var(--accent-wash);border-radius:8px;width:fit-content;padding:5px 10px;}
-  .step h3{font-size:20px;font-weight:750;margin-top:16px;}
-  .step p{color:var(--ink-soft);font-size:15.5px;margin-top:10px;}
-  .step .tag{display:inline-block;margin-top:14px;font-size:12.5px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px;}
-
-  /* Waitlist */
-  .waitlist{background:linear-gradient(135deg,#181b2e,#2a2d6b);color:#fff;border-radius:22px;padding:clamp(30px,5vw,56px);margin:0 auto;}
-  .waitlist .section-tag{color:#aeb2ff;}
-  .waitlist h2{color:#fff;font-size:clamp(26px,3.6vw,38px);font-weight:800;margin-top:12px;}
-  .waitlist p.sub{color:#c9ccea;font-size:18px;margin-top:16px;max-width:560px;}
-  form.signup{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;max-width:560px;}
-  form.signup input[type=email]{flex:1 1 260px;min-width:0;font-size:16px;padding:14px 16px;border-radius:11px;border:1px solid #3a3e74;background:#10132a;color:#fff;}
-  form.signup input[type=email]::placeholder{color:#8c90bd;}
-  form.signup input[type=email]:focus{outline:2px solid var(--accent);border-color:transparent;}
-  form.signup button{flex:0 0 auto;background:#fff;color:var(--ink);font-size:16px;font-weight:700;border:0;border-radius:11px;padding:14px 24px;cursor:pointer;}
-  form.signup button:hover{background:#eef0ff;}
-  .formnote{color:#9fa3cf;font-size:13.5px;margin-top:14px;}
-  .formmsg{margin-top:16px;font-size:15px;font-weight:600;min-height:22px;}
-  .formmsg.ok{color:#8ff0c0;}
-  .formmsg.err{color:#ffb4b4;}
-
-  /* Footer */
-  footer{padding:48px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line);}
-  .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;}
-  .foot .brand{font-size:16px;}
-  .foot .status{display:inline-flex;align-items:center;gap:7px;}
-
-  @media (max-width:820px){
-    .probs,.steps{grid-template-columns:1fr;}
-    .hero{padding:52px 0 40px;}
-    section{padding:52px 0;}
-  }
-  @media (max-width:820px){a.hide-sm{display:none}}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
-</style>
+<link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Anant</a>
-    <nav style="display:flex;gap:18px;align-items:center;font-size:14px"><a class="hide-sm" href="what-is-anant.html" style="text-decoration:none;color:var(--ink-soft)">What is Anant</a><a class="hide-sm" href="pricing.html" style="text-decoration:none;color:var(--ink-soft)">Pricing</a><a class="hide-sm" href="about.html" style="text-decoration:none;color:var(--ink-soft)">About</a><a class="nav-cta" href="#waitlist">Join the waitlist</a></nav>
+    <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>Anant</a>
+    <nav class="links" aria-label="Main"><a class=hide-sm href="index.html" aria-current=page>Home</a><a class=hide-sm href="what-is-anant.html">What is Anant</a><a href="demo.html">Demo</a><a class=hide-sm href="docs.html">Docs</a><a class=hide-sm href="pricing.html">Pricing</a><a href="about.html">About</a><a class="nav-cta" href="index.html#waitlist">Join the waitlist</a></nav>
   </div>
 </header>
-
 <main id="top">
-
-  <!-- HERO -->
   <section class="hero">
     <div class="wrap">
       <span class="eyebrow"><span class="dot" aria-hidden="true"></span>In development · Early access</span>
-      <h1>Your model.<br>Your voice. <span class="grad">Your context.</span></h1>
-      <p class="lead">Anant is a small language model that learns from your own writing, so it drafts in your voice instead of a generic one, and keeps what you write under your control.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#waitlist">Request early access</a>
-        <a class="btn btn-ghost" href="#how">See how it works</a>
+      <h1 class="banner">Anant <span class="grad">The New-Age SLM</span></h1>
+      <p class="lead">A personal small language model that learns from your own writing. It drafts in your voice, remembers your context, and puts your day on one screen, while what you write stays yours.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#waitlist">Join the waitlist</a>
+        <a class="btn btn-ghost" href="#tour">&#9654; Watch the 30-second tour</a>
+        <a class="btn btn-ghost" href="demo.html">See the demo</a>
       </div>
-      <p class="founding">The model is rented. Your context is owned. Build the context.</p>
+      <p class="quote">The model is rented. Your context is owned. Build the context.</p>
     </div>
   </section>
 
-  <!-- PROBLEM -->
-  <section class="alt" id="problem">
+  <section id="tour" class="alt">
     <div class="wrap">
-      <span class="section-tag">The problem</span>
-      <h2 class="section-h">General models write like everyone else.</h2>
-      <p class="section-sub">A big general-purpose model is trained on the whole internet, so it sounds like the average of it. For anything that goes out under your name, that average is the wrong starting point.</p>
-      <div class="probs">
-        <div class="prob">
-          <h3>It isn't your voice</h3>
-          <p>The default register is flat and interchangeable. You spend as long rewriting the draft as you would have spent writing it.</p>
-        </div>
-        <div class="prob">
-          <h3>It forgets who you are</h3>
-          <p>Context resets between sessions. You re-explain your background, your work, and your preferences every time you open a new chat.</p>
-        </div>
-        <div class="prob">
-          <h3>It can state things you never said</h3>
-          <p>General models fill gaps with plausible inventions — a title, a date, a quote. Under your name, a confident mistake is expensive.</p>
-        </div>
+      <span class="section-tag">The 30-second tour</span>
+      <h2 class="section-h">What Anant does, in five scenes.</h2>
+      <div class="promo" id="promo" aria-label="Animated product tour">
+        <div class="scene" data-d="5000"><span class="k">The problem</span><h3>General AI writes like everyone else.</h3><p>It sounds like the average of the internet, forgets who you are, and can state things you never said.</p></div>
+        <div class="scene" data-d="7000"><span class="k">Generic draft</span><h3>"I am delighted to share…"</h3><div class="typed gen" data-type="I am thrilled to announce that I am delighted to share my excitement about this incredible journey of innovation and synergy…"></div></div>
+        <div class="scene" data-d="7000"><span class="k">Anant draft</span><h3>Your words. Your register.</h3><div class="typed" data-type="Short version: we cut the month-end close from nine days to four. Here is what worked, and what I would do differently."></div></div>
+        <div class="scene" data-d="6000"><span class="k">Your Information Radiator</span><h3>Your day on one screen.</h3><p>What needs you today, drafts waiting for your OK, and what is coming next. On your phone, laptop or a screen on the wall.</p></div>
+        <div class="scene" data-d="5000"><span class="k">Anant</span><h3>Your model. Your voice. Your context.</h3><p>Private by design. Join the early-access list.</p></div>
+        <div class="pbar"><button class="pbtn" id="pplay" type="button" aria-label="Pause tour">Pause</button><div class="ptrack"><div class="pfill" id="pfill"></div></div><span class="ptime" id="ptime">0:00</span></div>
       </div>
     </div>
   </section>
 
-  <!-- HOW IT WORKS -->
-  <section id="how">
+  <section>
     <div class="wrap">
-      <span class="section-tag">How it works</span>
-      <h2 class="section-h">A small model that sounds like you.</h2>
-      <p class="section-sub">Anant is built around three promises. More detail will follow as the product nears launch.</p>
-      <div class="steps">
-        <div class="step">
-          <span class="n">01</span>
-          <h3>A small model as the brain</h3>
-          <p>Rather than a giant general model, Anant uses a compact one shaped by your own writing, so drafts start in your register instead of a generic one.</p>
-          <span class="tag">Personal SLM · in development</span>
-        </div>
-        <div class="step">
-          <span class="n">02</span>
-          <h3>Quality you can stand behind</h3>
-          <p>Anything that goes out under your name should be accurate and sound like you. Anant is designed with that bar in mind from the start.</p>
-          <span class="tag">Accuracy first</span>
-        </div>
-        <div class="step">
-          <span class="n">03</span>
-          <h3>Private by design</h3>
-          <p>Your writing and context are the asset, and they stay yours. Privacy is part of the foundation, not an add-on.</p>
-          <span class="tag">Your context stays yours</span>
-        </div>
+      <span class="section-tag">Why it exists</span>
+      <h2 class="section-h">General models are rented, forgetful and generic.</h2>
+      <p class="section-sub">For anything that goes out under your name, the average of the internet is the wrong starting point. Anant starts from you.</p>
+      <div class="grid3">
+        <div class="card"><h3>It isn't your voice</h3><p>Generic drafts take as long to fix as they would to write. Anant starts in your register, so editing takes minutes.</p></div>
+        <div class="card"><h3>It forgets who you are</h3><p>Most tools reset every session. Anant keeps your context and builds on it, week after week.</p></div>
+        <div class="card"><h3>It can make things up</h3><p>Under your name, a confident mistake is expensive. Anant puts accuracy ahead of fluency.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- WAITLIST -->
+  <section class="alt">
+    <div class="wrap">
+      <span class="section-tag">Who it is for</span>
+      <h2 class="section-h">Everyday writing, in your own voice.</h2>
+      <div class="grid4">
+        <div class="card"><h3>Students</h3><ul><li>Turn lecture notes into revision summaries</li><li>Draft emails to professors</li><li>Shape a CV and cover letter that sound like you</li></ul></div>
+        <div class="card"><h3>Professionals</h3><ul><li>Client updates and status notes</li><li>LinkedIn posts without the buzzwords</li><li>Meeting follow-ups in minutes</li></ul></div>
+        <div class="card"><h3>Social sector</h3><ul><li>Grant applications and donor updates</li><li>Volunteer messages and field reports</li><li>Consistent voice across a small team</li></ul></div>
+        <div class="card"><h3>Leaders</h3><ul><li>Speeches, op-eds and board papers</li><li>Town-hall notes and team letters</li><li>One screen for the day's decisions</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="section-tag">How to use it</span>
+      <h2 class="section-h">Three steps to a model that sounds like you.</h2>
+      <div class="grid3">
+        <div class="card"><div class="n">01</div><h3>Bring your writing</h3><p>Start with what you already have: past emails, articles, notes. You choose what goes in, and you can remove it any time.</p></div>
+        <div class="card"><div class="n">02</div><h3>Draft every day</h3><p>Use it for low-stakes replies and summaries first. Each draft starts in your voice; you edit and approve.</p></div>
+        <div class="card"><div class="n">03</div><h3>Grow your context</h3><p>Move up to the work that matters, like speeches and board papers, once it has earned your trust.</p></div>
+      </div>
+      <p style="margin-top:22px"><a href="docs.html">Read the getting-started guide &rarr;</a></p>
+    </div>
+  </section>
+
+  <section class="alt" id="radiator">
+    <div class="wrap grid2" style="margin-top:0;align-items:center">
+      <div>
+        <span class="section-tag">Your personal Information Radiator</span>
+        <h2 class="section-h">Your day, on one screen.</h2>
+        <p class="section-sub">An Information Radiator is a board you glance at, not an app you dig through. Anant's version is personal: what needs you today, drafts waiting for your OK, and what is coming next.</p>
+        <ol class="prose" style="margin-top:18px;padding-left:20px">
+          <li><b>Pick your sources.</b> Calendar, tasks and notes you choose. Nothing else.</li>
+          <li><b>Anant prepares.</b> It drafts replies and notes in your voice and flags what needs you.</li>
+          <li><b>You approve.</b> Nothing goes out without your OK. Embed it on your phone home screen, a browser tab, or a screen on your wall.</li>
+        </ol>
+        <p class="pill">Being built now · shown here as an illustration</p>
+      </div>
+      <div class="radiator" role="img" aria-label="Illustration of a personal Information Radiator board">
+  <div class="top"><span>&#9679; My radiator · Tuesday 08:10</span><span>Illustration</span></div>
+  <div class="rgrid">
+    <div class="rtile"><h4>Today in one line</h4><p>Board paper due Thu. Two replies waiting. Talk at 4 pm: notes are ready.</p></div>
+    <div class="rtile"><h4>Waiting for your OK</h4>
+      <div class="row"><span>Reply to conference organiser</span><span class="badge a">Review</span></div>
+      <div class="row"><span>LinkedIn post: AI in banking</span><span class="badge a">Review</span></div>
+      <div class="row"><span>Thank-you note to team</span><span class="badge g">Approved</span></div></div>
+    <div class="rtile"><h4>Coming up</h4>
+      <div class="row"><span>16:00 Panel talk</span><span class="badge">Notes ready</span></div>
+      <div class="row"><span>Thu Board paper</span><span class="badge">Draft 2</span></div></div>
+    <div class="rtile"><h4>Your context</h4><p>142 pieces of your writing learned. Voice match improving week by week.</p></div>
+  </div>
+</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="section-tag">Trust</span>
+      <h2 class="section-h">Built to be trusted with your name.</h2>
+      <div class="grid4">
+        <div class="card"><h3>Your data stays yours</h3><p>Your writing is not sold or shared. You will be able to export or delete it. <a href="privacy.html">Privacy</a></p></div>
+        <div class="card"><h3>You approve everything</h3><p>Anant drafts. You decide what goes out.</p></div>
+        <div class="card"><h3>Honest about status</h3><p>Pre-launch and in development. What you see here is a preview, clearly labelled.</p></div>
+        <div class="card"><h3>A real person behind it</h3><p>Founded by Shashank Pahade, a banking technology executive in Singapore. <a href="about.html">About</a></p></div>
+      </div>
+      <h3 style="margin-top:44px;font-size:20px">Where Anant is today</h3>
+      <div class="timeline">
+        <div class="tl done"><b>Concept and design</b><span>Done</span></div>
+        <div class="tl done"><b>First private prototype</b><span>Built and blind-tested</span></div>
+        <div class="tl now"><b>Early access</b><span>Invitations in waves, waitlist first</span></div>
+        <div class="tl"><b>Public launch</b><span>Web first, then mobile apps</span></div>
+      </div>
+      <p class="section-sub" style="font-size:15.5px">English first. More languages are planned, starting with the ones our waitlist asks for.</p>
+    </div>
+  </section>
+
   <section id="waitlist" class="alt">
     <div class="wrap">
       <div class="waitlist">
@@ -229,18 +160,14 @@
       </div>
     </div>
   </section>
-
 </main>
-
 <footer>
   <div class="wrap foot">
-    <a class="brand" href="#top" style="text-decoration:none;color:var(--ink);"><span class="mark" aria-hidden="true"></span>Anant</a>
-    <span>A personal small language model by Shashank Pahade. · <a href="privacy.html">Privacy</a> · <a href="changelog.html">Changelog</a></span>
-    <span class="status"><span class="dot" aria-hidden="true"></span>In development · Early access only</span>
+    <div><a class="brand" href="index.html" style="font-size:16px"><span class="mark" aria-hidden="true"></span>Anant</a>
+      <p style="margin-top:8px">Anant, the new-age personal SLM. Founded by Shashank Pahade, Singapore.<br>In development · Early access only · &copy; <span id="yr">2026</span> Anant</p></div>
+    <nav aria-label="Footer"><a href="what-is-anant.html">What is Anant</a><a href="demo.html">Demo</a><a href="docs.html">Docs</a><a href="pricing.html">Pricing</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="changelog.html">Changelog</a></nav>
   </div>
-  <div class="wrap" style="margin-top:14px;font-size:13px;color:#9aa0b0;">&copy; <span id="yr"></span> Anant. All claims reflect a pre-launch build.</div>
 </footer>
-
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
 
@@ -321,6 +248,28 @@
       setMsg("Opening your email app to confirm — just hit send and you're on the list.", true);
     }
   }
+</script>
+<script>
+(function(){
+  var root=document.getElementById('promo'); if(!root) return;
+  var sc=[].slice.call(root.querySelectorAll('.scene')), btn=document.getElementById('pplay'),
+      fill=document.getElementById('pfill'), tm=document.getElementById('ptime');
+  var durs=sc.map(function(s){return +s.dataset.d}), total=durs.reduce(function(a,b){return a+b},0);
+  var t=0, last=null, playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, cur=-1;
+  function idx(t){var a=0;for(var i=0;i<durs.length;i++){if(t<a+durs[i])return [i,t-a];a+=durs[i]}return [durs.length-1,durs[durs.length-1]]}
+  function render(){
+    var r=idx(t), i=r[0], local=r[1];
+    if(i!==cur){sc.forEach(function(s,k){s.classList.toggle('on',k===i)});cur=i;}
+    var ty=sc[i].querySelector('.typed');
+    if(ty){var full=ty.dataset.type, n=Math.min(full.length,Math.floor(local/45)); ty.textContent=full.slice(0,n); ty.classList.toggle('caret',n<full.length);}
+    fill.style.width=(t/total*100)+'%'; var s=Math.floor(t/1000); tm.textContent='0:'+(s<10?'0':'')+s;
+  }
+  function loop(ts){ if(last===null) last=ts; if(playing){t+=ts-last; if(t>=total) t=0;} last=ts; render(); requestAnimationFrame(loop); }
+  btn.addEventListener('click',function(){playing=!playing; btn.textContent=playing?'Pause':'Play'; btn.setAttribute('aria-label',playing?'Pause tour':'Play tour');});
+  btn.textContent=playing?'Pause':'Play';
+  if(!playing){ t=durs[0]+durs[1]+durs[2]-1; }
+  requestAnimationFrame(loop);
+})();
 </script>
 </body>
 </html>
