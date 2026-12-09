@@ -257,6 +257,13 @@
   ----------------------------------------------------------------- */
   var FORMSPREE_ID = ""; // e.g. "xdoqwabc"  (leave empty to use the email fallback)
 
+  // FormSubmit (formsubmit.co): free, no account. The first signup sends a
+  // one-time activation email to the owner; after he clicks it, signups are
+  // captured silently and emailed to him. Once activated, put the random
+  // alias FormSubmit gives him here so his address is no longer used.
+  var USE_FORMSUBMIT = true;
+  var FORMSUBMIT_ALIAS = ""; // e.g. "a1b2c3d4e5f6..." from the activation email
+
   // Owner address is assembled at runtime (not written in plain text)
   // to reduce scraping. Used only for the no-account email fallback.
   var _u = ["shashankpahade", "gmail.com"];
@@ -287,14 +294,33 @@
         else { setMsg('Something went wrong. Please try again in a moment.', false); }
       }).catch(function(){ setMsg('Network issue — please try again.', false); })
         .finally(function(){ btn.disabled = false; });
+    } else if(USE_FORMSUBMIT){
+      // Free silent capture via FormSubmit (no account)
+      btn.disabled = true; setMsg('Adding you…', true);
+      fetch('https://formsubmit.co/ajax/' + (FORMSUBMIT_ALIAS || ownerEmail()), {
+        method:'POST',
+        headers:{'Accept':'application/json','Content-Type':'application/json'},
+        body: JSON.stringify({ email: email, _subject: 'Anant waitlist signup', _template: 'table', _captcha: 'false', source: 'anant-waitlist' })
+      }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return {ok:r.ok, j:j}; }); })
+        .then(function(res){
+          if(res.ok && String(res.j.success) !== 'false'){ setMsg("You're on the list. Thanks — I'll be in touch.", true); form.reset(); }
+          else { mailtoFallback(email); }
+        }).catch(function(){ mailtoFallback(email); })
+        .finally(function(){ btn.disabled = false; });
     } else {
+      mailtoFallback(email);
+    }
+  });
+
+  function mailtoFallback(email){
+    {
       // Free fallback, no account needed: open a pre-filled email
       var subject = encodeURIComponent('Anant waitlist');
       var body = encodeURIComponent('Please add me to the Anant early-access waitlist.\n\nEmail: ' + email);
       window.location.href = 'mailto:' + ownerEmail() + '?subject=' + subject + '&body=' + body;
       setMsg("Opening your email app to confirm — just hit send and you're on the list.", true);
     }
-  });
+  }
 </script>
 </body>
 </html>
